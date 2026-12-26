@@ -1,0 +1,10 @@
+# Test tool:  .\send.ps1 "ADD_TASK Buy milk"
+param([string]$Command = "GET_TASKS")
+$client = New-Object System.Net.Sockets.TcpClient("127.0.0.1", 5050)
+$stream = $client.GetStream()
+$writer = New-Object System.IO.StreamWriter($stream)
+$reader = New-Object System.IO.StreamReader($stream)
+$writer.WriteLine($Command)
+$writer.Flush()
+$reader.ReadToEnd()
+$client.Close()

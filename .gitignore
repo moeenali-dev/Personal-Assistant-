@@ -1,0 +1,7 @@
+out/
+dist/
+*.exe
+*.class
+*.jar
+data/tasks.json
+data/tasks.before-v2.json
